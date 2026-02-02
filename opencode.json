@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "theme": "opencode",
+  "autoupdate": true,
+  "tools": {
+    "write": true,
+    "bash": true,
+    "read": true,
+    "edit": true,
+    "glob": true,
+    "grep": true
+  },
+  "permission": {
+    "webfetch": "allow",
+    "bash": "ask",
+    "edit": "ask",
+    "skill": "allow"
+  },
+  "provider": {
+    "hajimi-openai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "HaJiMi OpenAI",
+      "options": {
+        "baseURL": "http://address:port/v1",
+        "apiKey": "{env:CODE_API_KEY}"
+      },
+      "models": {
+        "gpt-5": { "id": "gpt-5", "name": "GPT-5" },
+        "gpt-5.1": { "id": "gpt-5.1", "name": "GPT-5.1" }
+      }
+    },
+    "hajimi-anthropic": {
+      "npm": "@ai-sdk/anthropic",
+      "name": "HaJiMi Claude",
+      "options": {
+        "baseURL": "http://address:port/v1",
+        "apiKey": "{env:CODE_API_KEY}"
+      },
+      "models": {
+        "claude-sonnet-4-20250514": {
+          "id": "claude-sonnet-4-20250514",
+          "name": "Claude Sonnet 4"
+        }
+      }
+    },
+    "hajimi-gemini": {
+      "npm": "@ai-sdk/google",
+      "name": "HaJiMi Gemini",
+      "options": {
+        "baseURL": "http://address:port/v1",
+        "apiKey": "{env:CODE_API_KEY}"
+      },
+      "models": {
+        "gemini-2.5-flash": {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash"
+        }
+      }
+    }
+  }
+}
